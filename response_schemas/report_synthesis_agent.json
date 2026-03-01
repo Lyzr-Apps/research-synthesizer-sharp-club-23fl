@@ -1,0 +1,67 @@
+{
+  "agent_name": "Report Synthesis Agent",
+  "agent_id": "69a44443f5fd720866b8f199",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "executive_summary": {"type": "string"},
+          "detailed_findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "theme": {"type": "string"},
+                "content": {"type": "string"},
+                "citations": {"type": "array", "items": {"type": "string"}}
+              },
+              "required": ["theme", "content", "citations"],
+              "additionalProperties": false
+            }
+          },
+          "conflicting_viewpoints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "topic": {"type": "string"},
+                "viewpoint_a": {"type": "string"},
+                "viewpoint_a_sources": {"type": "string"},
+                "viewpoint_b": {"type": "string"},
+                "viewpoint_b_sources": {"type": "string"}
+              },
+              "required": ["topic", "viewpoint_a", "viewpoint_a_sources", "viewpoint_b", "viewpoint_b_sources"],
+              "additionalProperties": false
+            }
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "number": {"type": "number"},
+                "source_name": {"type": "string"},
+                "url": {"type": "string"},
+                "credibility": {"type": "string"},
+                "description": {"type": "string"}
+              },
+              "required": ["number", "source_name", "url", "credibility", "description"],
+              "additionalProperties": false
+            }
+          },
+          "limitations": {"type": "string"},
+          "actionable_insights": {"type": "string"}
+        },
+        "required": ["executive_summary", "detailed_findings", "conflicting_viewpoints", "citations", "limitations", "actionable_insights"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

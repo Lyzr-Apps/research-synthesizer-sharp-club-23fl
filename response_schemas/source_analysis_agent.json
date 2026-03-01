@@ -1,0 +1,53 @@
+{
+  "agent_name": "Source Analysis Agent",
+  "agent_id": "69a44453ebcad6016119f9a1",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "rated_sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {"type": "string"},
+                "url": {"type": "string"},
+                "credibility_rating": {"type": "string"},
+                "reasoning": {"type": "string"},
+                "bias_notes": {"type": "string"}
+              },
+              "required": ["name", "url", "credibility_rating", "reasoning", "bias_notes"],
+              "additionalProperties": false
+            }
+          },
+          "conflicting_viewpoints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "topic": {"type": "string"},
+                "viewpoint_a": {"type": "string"},
+                "viewpoint_a_sources": {"type": "string"},
+                "viewpoint_b": {"type": "string"},
+                "viewpoint_b_sources": {"type": "string"}
+              },
+              "required": ["topic", "viewpoint_a", "viewpoint_a_sources", "viewpoint_b", "viewpoint_b_sources"],
+              "additionalProperties": false
+            }
+          },
+          "confidence_score": {"type": "number"},
+          "coverage_gaps": {"type": "array", "items": {"type": "string"}}
+        },
+        "required": ["rated_sources", "conflicting_viewpoints", "confidence_score", "coverage_gaps"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

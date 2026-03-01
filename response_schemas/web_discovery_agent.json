@@ -1,0 +1,39 @@
+{
+  "agent_name": "Web Discovery Agent",
+  "agent_id": "69a44442bab6fd30b1396730",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {"type": "string"},
+                "url": {"type": "string"},
+                "type": {"type": "string"},
+                "key_findings": {"type": "string"},
+                "perspective": {"type": "string"}
+              },
+              "required": ["name", "url", "type", "key_findings", "perspective"],
+              "additionalProperties": false
+            }
+          },
+          "themes": {"type": "array", "items": {"type": "string"}},
+          "total_sources": {"type": "number"},
+          "summary": {"type": "string"}
+        },
+        "required": ["sources", "themes", "total_sources", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

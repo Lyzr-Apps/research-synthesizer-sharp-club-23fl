@@ -1,0 +1,84 @@
+{
+  "agent_name": "Research Coordinator",
+  "agent_id": "69a444663cacca93427ba8b1",
+  "description": "Coordinates the three research sub-agents, routes the user's topic to each specialist, and aggregates their outputs into a single comprehensive research report",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "executive_summary": "string",
+    "detailed_findings": [
+      {
+        "theme": "string",
+        "content": "string",
+        "citations": [
+          "string"
+        ]
+      }
+    ],
+    "conflicting_viewpoints": [
+      {
+        "topic": "string",
+        "viewpoint_a": "string",
+        "viewpoint_a_sources": "string",
+        "viewpoint_b": "string",
+        "viewpoint_b_sources": "string"
+      }
+    ],
+    "citations": [
+      {
+        "number": "number",
+        "source_name": "string",
+        "url": "string",
+        "credibility": "string",
+        "description": "string"
+      }
+    ],
+    "total_sources": "number",
+    "confidence_score": "number",
+    "limitations": "string",
+    "actionable_insights": "string"
+  },
+  "example_response": {
+    "executive_summary": "sample string",
+    "detailed_findings": [
+      {
+        "theme": "sample string",
+        "content": "sample string",
+        "citations": [
+          "sample string"
+        ]
+      }
+    ],
+    "conflicting_viewpoints": [
+      {
+        "topic": "sample string",
+        "viewpoint_a": "sample string",
+        "viewpoint_a_sources": "sample string",
+        "viewpoint_b": "sample string",
+        "viewpoint_b_sources": "sample string"
+      }
+    ],
+    "citations": [
+      {
+        "number": 0,
+        "source_name": "sample string",
+        "url": "sample string",
+        "credibility": "sample string",
+        "description": "sample string"
+      }
+    ],
+    "total_sources": 0,
+    "confidence_score": 0,
+    "limitations": "sample string",
+    "actionable_insights": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

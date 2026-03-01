@@ -1,0 +1,11 @@
+{
+  "manager": {
+    "name": "Research Coordinator",
+    "agent_id": "69a444663cacca93427ba8b1"
+  },
+  "sub_agents": [
+    {"name": "Web Discovery Agent", "agent_id": "69a44442bab6fd30b1396730"},
+    {"name": "Source Analysis Agent", "agent_id": "69a44453ebcad6016119f9a1"},
+    {"name": "Report Synthesis Agent", "agent_id": "69a44443f5fd720866b8f199"}
+  ]
+}
